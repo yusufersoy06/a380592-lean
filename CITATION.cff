@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this version of the Lean formalization."
+title: "Equal-point seasons in double round-robin football leagues"
+type: software
+authors:
+  - family-names: Ersoy
+    given-names: Yusuf
+version: "1.0.0"
+keywords:
+  - combinatorics
+  - Lean 4
+  - A380592

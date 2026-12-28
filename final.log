@@ -1,0 +1,2 @@
+'A380592_11' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'A380592_12' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

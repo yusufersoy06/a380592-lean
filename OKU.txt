@@ -1,0 +1,71 @@
+A380592  •  11 ve 12 takım için Lean 4
+https://oeis.org/A380592
+
+Final.lean
+A380592_11   16892685077134956432626821285067206614729
+A380592_12   22118931088839191026886066750466929317175259380715
+
+Takımlar numaralıdır. Sabit sıra önce (1,2), (1,3), ..., sonra (2,3), ...
+biçimindedir. Her çift art arda iki maç oynar. Birinci ve ikinci maç
+ayırt edilir. Her maçın sonucu küçük numaralı takım açısından galibiyet,
+beraberlik veya mağlubiyettir. Galibiyete 3, beraberliğe 1, mağlubiyete
+0 puan verilir. Gol sayıları ve takvimin farklı sıralamaları sayılmaz.
+
+Exactly n v, içinde tekrar olmayan ve tam v öğe içeren bir liste bulunduğunu
+söyler. Bir sonuç dizisinin listede yer almasının gerek ve yeter koşulu,
+dizinin n(n−1) maçtan oluşması ve ileri yönde hesaplanan puan tablosunun
+bütün takımlara aynı puanı vermesidir. Sonuç sayıları teoremlerde eşitliğin
+denetlenecek tarafıdır. Hesap fonksiyonu yalnızca takım sayısı alır.
+Eski sonuç dosyaları ve C++ tabloları kullanılmaz.
+
+Tekrar çalıştırma
+Linux x86-64 ve Lean 4.19.0 ile Bash kullanıldı. Lean ile leanc komutları
+PATH içinde olmalıdır. Mathlib gerekmez. Bu dizinde çalıştırın.
+
+  bash verify.sh smoke
+
+Bu komut genel teoremleri kontrol eder, sayısal olarak yalnızca 8 ve 9
+takımı sınar. 11 ve 12 takım için tam derleme ve kontrol komutu şöyledir.
+
+  bash verify.sh
+
+İş parçacığı sayısı varsayılan olarak 8'dir. THREADS=4 bash verify.sh
+gibi değiştirilebilir. Büyük hesap bellek ve zaman ister. Paylaşımlı
+kitaplık yalnızca Proof, Solver ve Engine Lean modüllerinden üretilir.
+
+İspatın akışı
+1. Outcomes.lean bütün üç seçenekli sonuç dizilerini üretir. words_nodup,
+   words_exact ve words_size tekrar olmadığını, kapsamı ve 3^m sayısını
+   ispatlar. exactFreq maç dizilerinin sayımı ile özyinelemeyi bağlar.
+   uniqueHit bir sezonun iki ayrı ortak puanda sayılmasını önler.
+2. Standings.lean maçları ileri yönde puanlara çevirir. play_equiv,
+   spec11 ve spec12 geriye doğru puan düşme kuralıyla bağı kurar.
+3. Proof.lean iki ayrı maçı altı ağırlıklı duruma toplar. rowComm ve
+   symmetric takım sırasının önemsizliğini, transfer sıralanmış ara
+   durumlar arasındaki geçişi, stageBounds puan sınırlarını ispatlar.
+4. Solver.lean her ara sayı için Cert v tipini kullanır. Kod 0 ise sonuç
+   bilinmiyor, pozitifse tam olarak v+1 olmalıdır. Dolayısıyla 1 gerçek
+   sıfırı gösterir. Bir alt sonuç bilinmiyorsa combine sonuç üretmez.
+5. Engine.lean tabloları küçük liglerden itibaren hesaplar. İndis yalnızca
+   arama için kullanılır. Tam durum anahtarı eşleşmeden değer alınamaz.
+   Eksik değerler yalnızca ispatlanmış sınırlar dışında sıfır sayılır.
+6. Sound.lean geçerli bir sayısal sonucun doğru olduğunu ispatlar.
+   Result.lean bunu doğrudan sezonlar hakkındaki Exactly önermesine taşır.
+   Exact.lean tam sayısal hesabı native_decide ile sınar. İki sonuçtaki
+   +1, bilinmeyen için ayrılan 0 kodunu ayırmak içindir.
+7. Final.lean sayısal denetimle genel teoremi birleştirir.
+
+Güven sınırı
+native_decide, Lean'in yerel derleyicisine ve çalışma zamanına güvenir.
+Bu nedenle sayısal kısmın her işlemi yalnızca çekirdekte indirgenmez.
+#print axioms çıktısında yerel hesap denetiminin bağımlılığı görünür.
+Kaynakta elle eklenmiş aksiyom, sorry veya admit yoktur.
+
+Çalıştırma kaydı
+Lean 4.19.0, x86_64-unknown-linux-gnu, 8 iş parçacığı.
+Exact.lean kontrolü 20 dakika 51,979 saniye sürdü. Çıkış kodu 0.
+Final.lean kontrolü de çıkış kodu 0 ile tamamlandı. Bu süre donanıma bağlıdır.
+Her iki son teoremin bağımlılıkları propext, Classical.choice,
+Lean.ofReduceBool ve Quot.sound'dur. Kaynaklar ile birlikte smoke.log,
+exact.log ve final.log dosyaları sunulmuştur. Kaynaklardan yeniden üretim
+için derlenmiş dosyalar arşive eklenmemiştir.

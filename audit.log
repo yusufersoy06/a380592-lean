@@ -1,0 +1,38 @@
+def Football.Exactly : Nat → Nat → Prop :=
+fun n value =>
+  ∃ L, L.Nodup ∧ L.length = value ∧ ∀ (w : Football.Season), w ∈ L ↔ List.length w = n * (n - 1) ∧ Football.AllEqual n w
+def Football.AllEqual : Nat → Football.Season → Prop :=
+fun n w => ∃ p, Football.standings n w = some (List.replicate n p)
+def Football.standings : Nat → Football.Season → Option Football.Score :=
+fun x x_1 =>
+  Nat.brecOn (motive := fun x => Football.Season → Option Football.Score) x
+    (fun x f x_2 =>
+      (match (motive :=
+          (x : Nat) →
+            Football.Season →
+              Nat.below (motive := fun x => Football.Season → Option Football.Score) x → Option Football.Score)
+          x, x_2 with
+        | 0, [] => fun x => some []
+        | 0, head :: tail => fun x => none
+        | n.succ, w => fun x => do
+          let __discr ← Football.firstTeam n w
+          match __discr with
+            | (r, vs, rest) => do
+              let others ← x.1 rest
+              let totals ← Football.plus vs others
+              pure (r :: totals))
+        f)
+    x_1
+def Football.pts : Football.Outcome → Int × Int :=
+fun x =>
+  match x with
+  | Football.Outcome.win => (3, 0)
+  | Football.Outcome.draw => (1, 1)
+  | Football.Outcome.loss => (0, 3)
+theorem A380592_11 : Football.Exactly 11 16892685077134956432626821285067206614729 :=
+(Football.conclude computed).left
+theorem A380592_12 : Football.Exactly 12 22118931088839191026886066750466929317175259380715 :=
+(Football.conclude computed).right
+'Football.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A380592_11' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'A380592_12' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

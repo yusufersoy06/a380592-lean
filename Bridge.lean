@@ -1,0 +1,10 @@
+import Sound
+open Football
+set_option maxHeartbeats 0
+theorem intermediate : both 8 =
+    (6939097800033895442470737+1,121040215950296718995771508111153+1) := by
+  native_decide
+theorem sums_9_10 : answer 9 = 6939097800033895442470737 ∧
+    answer 10 = 121040215950296718995771508111153 :=
+  both_sound 8 6939097800033895442470737 121040215950296718995771508111153 intermediate
+#print axioms sums_9_10
